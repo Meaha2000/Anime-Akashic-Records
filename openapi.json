@@ -1187,192 +1187,6 @@
         }
       }
     },
-    "/autocomplete.json": {
-      "get": {
-        "summary": "Autocomplete",
-        "description": "Sub-millisecond live autocomplete for works, alternative titles, and synonyms.\nOptimized for real-time keystroke suggestions and recommendation seed selection.\nEdge-cached by Cloudflare for instant sub-20ms global delivery.",
-        "operationId": "autocomplete_autocomplete_json_get",
-        "parameters": [
-          {
-            "name": "q",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Search prefix or title fragment",
-              "title": "Q"
-            },
-            "description": "Search prefix or title fragment"
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "maximum": 1000,
-              "minimum": 1,
-              "description": "Max titles to return (up to 1000)",
-              "default": 10,
-              "title": "Limit"
-            },
-            "description": "Max titles to return (up to 1000)"
-          },
-          {
-            "name": "type",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Optional media type filter (e.g. anime, manga)",
-              "title": "Type"
-            },
-            "description": "Optional media type filter (e.g. anime, manga)"
-          },
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "X-Api-Key"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Autocomplete Autocomplete Json Get"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/autocomplete": {
-      "get": {
-        "summary": "Autocomplete",
-        "description": "Sub-millisecond live autocomplete for works, alternative titles, and synonyms.\nOptimized for real-time keystroke suggestions and recommendation seed selection.\nEdge-cached by Cloudflare for instant sub-20ms global delivery.",
-        "operationId": "autocomplete_autocomplete_get",
-        "parameters": [
-          {
-            "name": "q",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Search prefix or title fragment",
-              "title": "Q"
-            },
-            "description": "Search prefix or title fragment"
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "maximum": 1000,
-              "minimum": 1,
-              "description": "Max titles to return (up to 1000)",
-              "default": 10,
-              "title": "Limit"
-            },
-            "description": "Max titles to return (up to 1000)"
-          },
-          {
-            "name": "type",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Optional media type filter (e.g. anime, manga)",
-              "title": "Type"
-            },
-            "description": "Optional media type filter (e.g. anime, manga)"
-          },
-          {
-            "name": "x-api-key",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "X-Api-Key"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Autocomplete Autocomplete Get"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/recommend": {
       "post": {
         "summary": "Recommend Post",
@@ -3458,6 +3272,67 @@
                   "type": "object",
                   "additionalProperties": true,
                   "title": "Response Arc Index Path Lore Arc Index  Work Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resolve": {
+      "get": {
+        "summary": "Public Resolve Entity",
+        "operationId": "public_resolve_entity_resolve_get",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "description": "Title, alias, or external ID to resolve",
+              "title": "Name"
+            },
+            "description": "Title, alias, or external ID to resolve"
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Public Resolve Entity Resolve Get"
                 }
               }
             }
