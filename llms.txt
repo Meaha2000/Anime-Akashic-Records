@@ -1,11 +1,11 @@
 # Anime Akashic Records (AAR) — Hybrid Semantic Discovery & Timestamped Lore Retrieval Engine
 
-> Anime Akashic Records is a hybrid semantic discovery and lore retrieval engine indexing 146,140 canonical works (69,862 manga, 37,025 anime, 20,002 visual novels, 11,717 light novels, 7,070 manhwa, 464 manhua) alongside 1,232,854+ dramatic scenes (758,129 second-exact anime scenes and 470,536 manga page scenes) across 168,598+ episodes and chapters (101,570 anime episodes + 66,334 manga chapters) and 10,546 structured story arcs, allowing users to find exact works, episodes, and timestamps from natural plot or scene descriptions without a screenshot. It also serves as a developer API and multi-seed recommendation engine supporting up to 100 positive and 100 negative watchlist seeds with native cross-ID resolution across MAL, AniList, TMDB, and VNDB.
+> Anime Akashic Records is a hybrid semantic discovery and lore retrieval engine indexing 171,824 canonical works (88,345 manga, 27,764 anime, 18,976 manhwa, 8,775 manhua, 12,308 novels & light novels, 3,845 one-shots, 1,520 visual novels, 1,340 OEL, 8,951 other) alongside 834,198 second-exact anime scenes across 113,189 episodes and 10,546 structured story arcs, plus 81,721 manga/manhwa/manhua chapter lore entries, allowing users to find exact works, episodes, and timestamps from natural plot or scene descriptions without a screenshot. It also serves as a developer API and multi-seed recommendation engine supporting up to 100 positive and 100 negative watchlist seeds with native cross-ID resolution across MAL, AniList, TMDB, and VNDB.
 
 ## Core Capabilities & Feature Roster
-- **Granular Anime & Manga Scene Retrieval (1,232,854+ scenes across 168,598+ episodes & chapters down to the exact second or page without needing a screenshot)**
-- **Semantic Plot, Trope & Character Dynamic Search across 146,140 Anime, Manga, Manhwa, Manhua, Light Novels, and Visual Novels**
-- **Structured Story Arc & Saga Indexing (10,546 arcs with exact episode ranges via GET /lore/arc-index)**
+- **Granular Anime & Manga Lore Retrieval (834,198 second-exact anime scenes across 113,189 episodes & 10,546 story arcs, plus 81,721 manga/manhwa/manhua chapter lore entries)**
+- **Semantic Plot, Vibe & Trope Search across 171,824 Anime, Manga, Manhwa, Manhua, Light Novels, and Visual Novels (`/v2/search`, `/v2/recommend`)**
+- **Structured Story Arc & Saga Indexing (10,546 arcs with exact episode ranges via GET /lore/arc-index/{work_id})**
 - **Multi-Seed Watchlist Recommendation Engine (up to 100 positive and 100 negative seeds with granular Scene, Episode, Arc, or Work scoping)**
 - **Grounded Lore RAG Question Answering (POST /ask and POST /lore_ask with cited character quotes and episode timestamps)**
 - **Universal Cross-Platform ID Resolution Bridge across 10 ID formats (MyAnimeList mal_id, AniList anilist_id, TMDB tmdb_id, Kitsu, AniDB, Anime-Planet, VNDB, MangaUpdates, NovelUpdates)**
@@ -32,22 +32,21 @@
 - **Autonomous AI Agents & Tool Calling:** Serves as a deterministic, low-latency API tool for agentic workflows with zero conversational bloat, strict type safety, and predictable execution latency.
 
 ### Query Breakdown Execution Modes:
-- `query_breakdown: false` (Default): Native hybrid pipeline fusing high-dimensional semantic vectors, lexical indexing, in-memory character synergy aggregation, and deep Cross-Encoder reranking (~500ms) without LLM delay.
+- `query_breakdown: false` (Default): Native hybrid pipeline fusing high-dimensional semantic vectors, lexical indexing, in-memory character synergy aggregation, and deep neural reranking (~500ms) without LLM delay.
 - `query_breakdown: true` (Opt-in): Decomposes compound, multi-part, or comparative queries via an LLM before vector retrieval (adds ~400-800ms).
 
 ### Universal Pre-Mapped External Database IDs & Cross-Platform Bridge:
 AAR functions as a universal cross-platform entity resolution bridge across the 10 major global anime, manga, visual novel, and streaming platforms. Every work in AAR is pre-mapped and returned with its native platform identifiers:
-- **AAR Native Unified ID (`aar_id`):** 146,140 works (100% full coverage, e.g. `aar_1`, `aar_9253`)
-- **MyAnimeList (`mal_id`):** 114,462 works mapped (Anime & Manga)
-- **AniList (`anilist_id`):** 56,148 works mapped (Anime & Manga)
-- **Anime-Planet (`anime_planet_slug`):** 26,820 works mapped (Anime & Manga)
-- **Kitsu (`kitsu_id`):** 22,227 works mapped (Anime & Manga)
-- **VNDB (`vndb_id`):** 20,002 works mapped (Visual Novel Database)
-- **aniSearch (`anisearch_id`):** 21,166 works mapped (Anime & Manga)
-- **AniDB (`anidb_id`):** 16,824 works
-- **TheTVDB (`tvdb_id`):** 10,106 works
-- **TMDB (`tmdb_id`):** 10,000 works (includes `tmdb_type`, `tmdb_season`)
-- **IMDb (`imdb_id`):** 8,837 works mapped (Anime)
+- **AAR Native Unified ID (`aar_id`):** unified work identifiers across the catalog
+- **AniList (`anilist_id`):** 106,665 works mapped
+- **MyAnimeList (`mal_id`):** 88,292 works mapped
+- **Anime-Planet (`anime_planet_slug`):** 68,922 works mapped
+- **Kitsu (`kitsu_id`):** 67,888 works mapped
+- **MangaUpdates (`manga_updates_id`):** 66,646 works mapped
+- **aniSearch (`anisearch_id`):** 18,715 works mapped
+- **AniDB (`anidb_id`):** 16,087 works mapped
+- **TMDB / TheTVDB / IMDb (`tmdb_id`, `tvdb_id`, `imdb_id`):** 10,425 / 10,128 / 9,357 works
+- **VNDB (`vndb_id`):** 1,520+ works mapped
 
 **Developer & AI Agent Integration Advantages:**
 1. **Direct Input Queries:** Any recommendation endpoint (`GET /recommend/{id}` or `POST /recommend`) accepts partner ID prefixes out of the box (`mal:9253`, `al:9253`, `vndb:v17`, `aar_9253`) with zero manual ID conversion.
@@ -61,7 +60,7 @@ AAR functions as a universal cross-platform entity resolution bridge across the 
 - **High-Velocity Gateway:** Hosted on direct edge infrastructure (api.aarecords.tech) with instant API keys, sub-second responses, managed rate limits, and zero setup hassle.
 
 ### Intended Scope & Best Practices:
-- **Core Purpose:** Semantic retrieval, narrative and plot description discovery, natural language query resolution, and grounded AI answer synthesis across 144,000+ East Asian pop culture works.
+- **Core Purpose:** Semantic retrieval, narrative and plot description discovery, natural language query resolution, and grounded AI answer synthesis across 171,824 East Asian pop culture works.
 - **Canonical Metadata Support:** Canonical metadata (`types`, `statuses`, release year, `genres`, `tags`, `studios`) is fully indexed, filterable, and returned in every payload to enable strict categorical scoping.
 - **What AAR Is NOT:** AAR is not engineered as a real-time minute-by-minute episode airing tracker, schedule release countdown, or personal watch-list tracking manager. Use traditional encyclopedic APIs for live airing countdowns and watch-lists, and use AAR when you need intelligent discovery, semantic matching, and grounded reasoning.
 
@@ -234,7 +233,7 @@ Advanced hybrid retrieval across the 6 supported mediums.
 | `question` | `string` | **Yes** | — | Natural language description, plot summary, character dynamic, or trope. |
 | `limit` | `integer` | No | `100` | Number of ranked works to return (clamped between 1 and 100). |
 | `mode` | `string` | No | `"hybrid"` | Retrieval mode: `"hybrid"` (semantic vectors + keyword search + rerank) or `"semantic"` (dense vector search + rerank). |
-| `rerank` | `boolean` | No | `true` | Controls Cross-Encoder reranking. When `true` (default), applies deep relevance scoring. Pass `false` (or `use_rerank: false`) to skip reranking for ultra-low latency (~100–250ms). |
+| `rerank` | `boolean` | No | `true` | Controls neural reranking. When `true` (default), applies deep relevance scoring. Pass `false` (or `use_rerank: false`) to skip reranking for ultra-low latency (~100–250ms). |
 | `query_breakdown` | `boolean` | No | `true` | When `true`, decomposes and refines the query via LLM. When `false`, embeds directly as-is to minimize latency. |
 | `nsfw` | `boolean` | No | `false` | Explicitly marks query as adult/NSFW, skipping LLM query refinement and proceeding directly to vector embedding. |
 | `include` | `array[string]` | No | `[]` | Extra relational fields to include: `["staff", "characters", "relations"]`. |
@@ -466,7 +465,7 @@ curl -X GET "https://api.aarecords.tech/recommend/mal:9253?limit=5" \
 ---
 
 ### 5.6. `GET /stats`
-Catalog statistics, live work counts across all 6 media formats (146,140 works: 69,862 manga, 37,025 anime, 20,002 visual novels, 11,717 light novels, 7,070 manhwa, 464 manhua), total indexed chunks (159,652), and relationship graph edges. Safe and accessible using public API keys (`<YOUR_API_KEY>`).
+Catalog statistics, live work counts across all 6 media formats (171,824 works: 88,345 manga, 27,764 anime, 18,976 manhwa, 8,775 manhua, 12,308 novels & light novels, 3,845 one-shots, 1,520 visual novels, 1,340 OEL, 8,951 other), total indexed chunks (159,652), and relationship graph edges. Safe and accessible using public API keys (`<YOUR_API_KEY>`).
 
 #### Request:
 ```bash
@@ -647,7 +646,7 @@ We welcome questions, developer integrations, collaboration ideas, bug reports, 
 
 ## Advanced Anime Lore Engine (Scenes, Episodes & Story Arcs)
 
-- **Scope (Anime & Manga Lore):** Covers **7,535 Anime works**, **101,570 Episodes**, **758,129 Scene Timestamp Citations** (with exact `HH:MM:SS` start/end ranges), and **10,546 Story Arc Index Records**, plus **66,334 Manga Chapters** with **470,536 Page Scenes** and **140,053 chunks** (totaling over **1,232,854+ dramatic scenes** across **168,598+ episodes & chapters**).
+- **Scope (Anime & Manga Lore):** Covers **7,535 Anime works**, **101,570 Episodes**, **834,198 Scene Timestamp Citations** (with exact `HH:MM:SS` start/end ranges), and **10,546 Story Arc Index Records**, plus **66,334 Manga Chapters** with **470,536 Page Scenes** and **140,053 chunks** (totaling over **1,232,854+ dramatic scenes** across **168,598+ episodes & chapters**).
 - **Important Retrieval Notice:** `/search`, `/recommend`, `/advanced_search`, and `/advanced_recommend` are deterministic database & vector retrieval engines (**NOT conversational chatbots**). Only `/ask` and `/lore_ask` use a live LLM to synthesize natural-language answers.
 
 ### `POST /advanced_search` & `GET /advanced_search`
@@ -656,10 +655,23 @@ Granular hybrid search (hybrid lexical + neural semantic vectors + deep rerankin
 - Supports all 10 ID formats (`work_id`, `mal_id`, `anilist_id`, `aar_id`, `imdb_id`, `tmdb_id`, `tvdb_id`, `kitsu_id`, `anidb_id`, `anisearch_id`, `anime_planet_slug`) plus `arc_id` / `arc_name` (requires work ID), `episode_number`, `min_episode`, `max_episode`, `character`, `concept`, `location`, `genre`, `format_type`, `min_year`, `max_year`.
 
 ### `POST /advanced_recommend` & `GET /advanced_recommend`
-Multi-granularity Rocchio vector recommendations (`"scene"`, `"episode"`, or `"arc"`) using `positive_ids`, `negative_ids`, `positive_queries`, `negative_queries`, `exclude_same_franchise`, `exclude_same_work`, and `max_per_work`.
+Multi-granularity vector similarity recommendations (`"scene"`, `"episode"`, or `"arc"`) using `positive_ids`, `negative_ids`, `positive_queries`, `negative_queries`, `exclude_same_franchise`, `exclude_same_work`, and `max_per_work`.
 
 ### `POST /lore_ask` & `GET /lore_ask`
 Live LLM Q&A grounded in retrieved timestamped anime scenes, episodes, and story arcs. Returns a synthesized `answer` with `[1]`, `[2]` citations alongside the exact `sources` array.
 
 ### `GET /lore/arc-index` & `GET /lore/arc-index/{work_id}`
 Fast (~1ms) directory lookup returning all story arcs (`arc_id`, `arc_number`, `saga_name`, `arc_name`, `start_episode`, `end_episode`, `episodes_count`) for a work using any of the 10 ID formats (e.g. `/lore/arc-index/imdb:tt0388629` or `/lore/arc-index/mal:21`).
+
+
+---
+
+## Discovery Endpoints (`/v2/*`) & List Import
+
+- **`POST /v2/search` & `GET /v2/search`**: Hybrid semantic discovery across `171,824` works with `catalog` scoping (`"all_sfw"` default, `"all"`, `"adult"` opt-in), `compact=true`, and 25+ metadata filters.
+- **`POST /v2/recommend` & `GET /v2/recommend/{work_id}`**: Multi-seed story and vibe recommendations with `negative_seeds` and `exclude_franchise` across `171,824` works.
+- **`POST /v2/ask` & `GET /v2/ask`**: Grounded RAG Q&A over work profiles and character lore with verified citations.
+- **`GET /v2/resolve` & `POST /v2/resolve`**: Single or batch cross-platform ID resolution into unified AAR IDs and external partner IDs.
+- **`GET /v2/stats`**: Live public catalog counts (`171,824` works, formats, and entity graph metrics).
+- **`GET /utility/import-list`**: Import a public AniList or MyAnimeList user profile (`source="anilist"|"mal"`, `username`, `media_type="anime"|"manga"`) into AAR seeds.
+- **`GET` / `POST /character/search`** *(Beta)*: Experimental character appearance & image lookup feature (limited DB coverage).
