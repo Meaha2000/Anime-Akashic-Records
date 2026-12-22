@@ -1,6 +1,6 @@
 # Anime Akashic Records (AAR) — Hybrid Semantic Discovery & Timestamped Lore Retrieval Engine
 
-> Anime Akashic Records is a hybrid semantic discovery and lore retrieval engine indexing 221,258 canonical works (104,908 manga, 35,702 anime, 19,083 manhwa, 8,788 manhua, 19,212 novels & light novels, 3,845 one-shots, 1,520 visual novels, 1,340 OEL, 8,951 other) alongside 834,198 second-exact anime scenes across 113,189 episodes and 10,546 structured story arcs, plus 81,721 manga/manhwa/manhua chapter lore entries, allowing users to find exact works, episodes, and timestamps from natural plot or scene descriptions without a screenshot. It also serves as a developer API and multi-seed recommendation engine supporting up to 100 positive and 100 negative watchlist seeds with native cross-ID resolution across MAL, AniList, TMDB, and VNDB.
+> Anime Akashic Records is a hybrid semantic discovery and lore retrieval engine indexing 221,258 canonical works (104,908 manga, 35,702 anime, 19,083 manhwa, 8,788 manhua, 19,212 novels & light novels, 3,845 one-shots, 19,429 visual novels, 1,340 OEL, 8,951 other) alongside 834,198 second-exact anime scenes across 113,189 episodes and 10,546 structured story arcs, plus 81,721 manga/manhwa/manhua chapter lore entries, allowing users to find exact works, episodes, and timestamps from natural plot or scene descriptions without a screenshot. It also serves as a developer API and multi-seed recommendation engine supporting up to 100 positive and 100 negative watchlist seeds with native cross-ID resolution across MAL, AniList, TMDB, and VNDB.
 
 ## Core Capabilities & Feature Roster
 - **Granular Anime & Manga Lore Retrieval (834,198 second-exact anime scenes across 113,189 episodes & 10,546 story arcs, plus 81,721 manga/manhwa/manhua chapter lore entries)**
@@ -465,7 +465,7 @@ curl -X GET "https://api.aarecords.tech/recommend/mal:9253?limit=5" \
 ---
 
 ### 5.6. `GET /stats`
-Catalog statistics, live work counts across all 6 media formats (221,258 works: 104,908 manga, 35,702 anime, 19,083 manhwa, 8,788 manhua, 19,212 novels & light novels, 3,845 one-shots, 1,520 visual novels, 1,340 OEL, 8,951 other), total indexed chunks (159,652), and relationship graph edges. Safe and accessible using public API keys (`<YOUR_API_KEY>`).
+Catalog statistics, live work counts across all 6 media formats (221,258 works: 104,908 manga, 35,702 anime, 19,083 manhwa, 8,788 manhua, 19,212 novels & light novels, 3,845 one-shots, 19,429 visual novels, 1,340 OEL, 8,951 other), total indexed chunks (159,652), and relationship graph edges. Safe and accessible using public API keys (`<YOUR_API_KEY>`).
 
 #### Request:
 ```bash

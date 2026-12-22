@@ -35,7 +35,7 @@ Traditional anime and manga APIs (**Jikan / MyAnimeList**, **AniList**, **Kitsu*
 
 | Dimension | Scope & Verified Count |
 | :--- | :--- |
-| **Canonical Works** | **221,258 works** across Anime (`35,702`), Manga (`104,908`), Manhwa (`19,083`), Manhua (`8,788`), Novels & Light Novels (`19,212`), One-Shots (`3,845`), Visual Novels (`1,520`), OEL (`1,340`), and Other (`8,951`), with **381,170** indexed work & character context vectors. |
+| **Canonical Works** | **221,258 works** across Anime (`35,702`), Manga (`104,908`), Manhwa (`19,083`), Manhua (`8,788`), Novels & Light Novels (`19,212`), One-Shots (`3,845`), Visual Novels (`19,429`), OEL (`1,340`), and Other (`8,951`), with **381,170** indexed work & character context vectors. |
 | **Timestamped Anime & Manga Lore** | **834,198 timestamped scenes** (exact `HH:MM:SS` start/end citations) and **10,546 structured story arcs** across **113,189 episodes** and **10,363 anime series**, plus **81,721 indexed manga/manhwa/manhua chapter lore entries**. |
 | **Character & Entity Graph** | **358,897 character links**, **103,121 character profiles**, **158,805 staff credits** (`46,755` people), and **66,057 work relations**. *(Experimental beta character appearance/image search is also available via `/character/search` with limited DB coverage.)* |
 | **Latency Profile** | **~150ms – 500ms** sub-second responses (`~100ms – 250ms` with `rerank=false`; **~1ms** for `/health` and `/lore/arc-index`). |
