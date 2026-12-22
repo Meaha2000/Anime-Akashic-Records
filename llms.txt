@@ -1,10 +1,10 @@
 # Anime Akashic Records (AAR) — Hybrid Semantic Discovery & Timestamped Lore Retrieval Engine
 
-> Anime Akashic Records is a hybrid semantic discovery and lore retrieval engine indexing 171,824 canonical works (88,345 manga, 27,764 anime, 18,976 manhwa, 8,775 manhua, 12,308 novels & light novels, 3,845 one-shots, 1,520 visual novels, 1,340 OEL, 8,951 other) alongside 834,198 second-exact anime scenes across 113,189 episodes and 10,546 structured story arcs, plus 81,721 manga/manhwa/manhua chapter lore entries, allowing users to find exact works, episodes, and timestamps from natural plot or scene descriptions without a screenshot. It also serves as a developer API and multi-seed recommendation engine supporting up to 100 positive and 100 negative watchlist seeds with native cross-ID resolution across MAL, AniList, TMDB, and VNDB.
+> Anime Akashic Records is a hybrid semantic discovery and lore retrieval engine indexing 221,258 canonical works (104,908 manga, 35,702 anime, 19,083 manhwa, 8,788 manhua, 19,212 novels & light novels, 3,845 one-shots, 1,520 visual novels, 1,340 OEL, 8,951 other) alongside 834,198 second-exact anime scenes across 113,189 episodes and 10,546 structured story arcs, plus 81,721 manga/manhwa/manhua chapter lore entries, allowing users to find exact works, episodes, and timestamps from natural plot or scene descriptions without a screenshot. It also serves as a developer API and multi-seed recommendation engine supporting up to 100 positive and 100 negative watchlist seeds with native cross-ID resolution across MAL, AniList, TMDB, and VNDB.
 
 ## Core Capabilities & Feature Roster
 - **Granular Anime & Manga Lore Retrieval (834,198 second-exact anime scenes across 113,189 episodes & 10,546 story arcs, plus 81,721 manga/manhwa/manhua chapter lore entries)**
-- **Semantic Plot, Vibe & Trope Search across 171,824 Anime, Manga, Manhwa, Manhua, Light Novels, and Visual Novels (`/v2/search`, `/v2/recommend`)**
+- **Semantic Plot, Vibe & Trope Search across 221,258 Anime, Manga, Manhwa, Manhua, Light Novels, and Visual Novels (`/v2/search`, `/v2/recommend`)**
 - **Structured Story Arc & Saga Indexing (10,546 arcs with exact episode ranges via GET /lore/arc-index/{work_id})**
 - **Multi-Seed Watchlist Recommendation Engine (up to 100 positive and 100 negative seeds with granular Scene, Episode, Arc, or Work scoping)**
 - **Grounded Lore RAG Question Answering (POST /ask and POST /lore_ask with cited character quotes and episode timestamps)**
@@ -46,7 +46,7 @@ AAR functions as a universal cross-platform entity resolution bridge across the 
 - **aniSearch (`anisearch_id`):** 18,715 works mapped
 - **AniDB (`anidb_id`):** 16,087 works mapped
 - **TMDB / TheTVDB / IMDb (`tmdb_id`, `tvdb_id`, `imdb_id`):** 10,425 / 10,128 / 9,357 works
-- **VNDB (`vndb_id`):** 1,520+ works mapped
+- **VNDB (`vndb_id`):** 19,429+ works mapped
 
 **Developer & AI Agent Integration Advantages:**
 1. **Direct Input Queries:** Any recommendation endpoint (`GET /recommend/{id}` or `POST /recommend`) accepts partner ID prefixes out of the box (`mal:9253`, `al:9253`, `vndb:v17`, `aar_9253`) with zero manual ID conversion.
@@ -60,7 +60,7 @@ AAR functions as a universal cross-platform entity resolution bridge across the 
 - **High-Velocity Gateway:** Hosted on direct edge infrastructure (api.aarecords.tech) with instant API keys, sub-second responses, managed rate limits, and zero setup hassle.
 
 ### Intended Scope & Best Practices:
-- **Core Purpose:** Semantic retrieval, narrative and plot description discovery, natural language query resolution, and grounded AI answer synthesis across 171,824 East Asian pop culture works.
+- **Core Purpose:** Semantic retrieval, narrative and plot description discovery, natural language query resolution, and grounded AI answer synthesis across 221,258 East Asian pop culture works.
 - **Canonical Metadata Support:** Canonical metadata (`types`, `statuses`, release year, `genres`, `tags`, `studios`) is fully indexed, filterable, and returned in every payload to enable strict categorical scoping.
 - **What AAR Is NOT:** AAR is not engineered as a real-time minute-by-minute episode airing tracker, schedule release countdown, or personal watch-list tracking manager. Use traditional encyclopedic APIs for live airing countdowns and watch-lists, and use AAR when you need intelligent discovery, semantic matching, and grounded reasoning.
 
@@ -465,7 +465,7 @@ curl -X GET "https://api.aarecords.tech/recommend/mal:9253?limit=5" \
 ---
 
 ### 5.6. `GET /stats`
-Catalog statistics, live work counts across all 6 media formats (171,824 works: 88,345 manga, 27,764 anime, 18,976 manhwa, 8,775 manhua, 12,308 novels & light novels, 3,845 one-shots, 1,520 visual novels, 1,340 OEL, 8,951 other), total indexed chunks (159,652), and relationship graph edges. Safe and accessible using public API keys (`<YOUR_API_KEY>`).
+Catalog statistics, live work counts across all 6 media formats (221,258 works: 104,908 manga, 35,702 anime, 19,083 manhwa, 8,788 manhua, 19,212 novels & light novels, 3,845 one-shots, 1,520 visual novels, 1,340 OEL, 8,951 other), total indexed chunks (159,652), and relationship graph edges. Safe and accessible using public API keys (`<YOUR_API_KEY>`).
 
 #### Request:
 ```bash
@@ -668,10 +668,10 @@ Fast (~1ms) directory lookup returning all story arcs (`arc_id`, `arc_number`, `
 
 ## Discovery Endpoints (`/v2/*`) & List Import
 
-- **`POST /v2/search` & `GET /v2/search`**: Hybrid semantic discovery across `171,824` works with `catalog` scoping (`"all_sfw"` default, `"all"`, `"adult"` opt-in), `compact=true`, and 25+ metadata filters.
-- **`POST /v2/recommend` & `GET /v2/recommend/{work_id}`**: Multi-seed story and vibe recommendations with `negative_seeds` and `exclude_franchise` across `171,824` works.
+- **`POST /v2/search` & `GET /v2/search`**: Hybrid semantic discovery across `221,258` works with `catalog` scoping (`"all_sfw"` default, `"all"`, `"adult"` opt-in), `compact=true`, and 25+ metadata filters.
+- **`POST /v2/recommend` & `GET /v2/recommend/{work_id}`**: Multi-seed story and vibe recommendations with `negative_seeds` and `exclude_franchise` across `221,258` works.
 - **`POST /v2/ask` & `GET /v2/ask`**: Grounded RAG Q&A over work profiles and character lore with verified citations.
 - **`GET /v2/resolve` & `POST /v2/resolve`**: Single or batch cross-platform ID resolution into unified AAR IDs and external partner IDs.
-- **`GET /v2/stats`**: Live public catalog counts (`171,824` works, formats, and entity graph metrics).
+- **`GET /v2/stats`**: Live public catalog counts (`221,258` works, formats, and entity graph metrics).
 - **`GET /utility/import-list`**: Import a public AniList or MyAnimeList user profile (`source="anilist"|"mal"`, `username`, `media_type="anime"|"manga"`) into AAR seeds.
 - **`GET` / `POST /character/search`** *(Beta)*: Experimental character appearance & image lookup feature (limited DB coverage).

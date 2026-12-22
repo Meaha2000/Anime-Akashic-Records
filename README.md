@@ -35,7 +35,7 @@ Traditional anime and manga APIs (**Jikan / MyAnimeList**, **AniList**, **Kitsu*
 
 | Dimension | Scope & Verified Count |
 | :--- | :--- |
-| **Canonical Works** | **171,824 works** across Anime (`27,764`), Manga (`88,345`), Manhwa (`18,976`), Manhua (`8,775`), Novels & Light Novels (`12,308`), One-Shots (`3,845`), Visual Novels (`1,520`), OEL (`1,340`), and Other (`8,951`), with **329,920** indexed work & character context vectors. |
+| **Canonical Works** | **221,258 works** across Anime (`35,702`), Manga (`104,908`), Manhwa (`19,083`), Manhua (`8,788`), Novels & Light Novels (`19,212`), One-Shots (`3,845`), Visual Novels (`1,520`), OEL (`1,340`), and Other (`8,951`), with **381,170** indexed work & character context vectors. |
 | **Timestamped Anime & Manga Lore** | **834,198 timestamped scenes** (exact `HH:MM:SS` start/end citations) and **10,546 structured story arcs** across **113,189 episodes** and **10,363 anime series**, plus **81,721 indexed manga/manhwa/manhua chapter lore entries**. |
 | **Character & Entity Graph** | **358,897 character links**, **103,121 character profiles**, **158,805 staff credits** (`46,755` people), and **66,057 work relations**. *(Experimental beta character appearance/image search is also available via `/character/search` with limited DB coverage.)* |
 | **Latency Profile** | **~150ms – 500ms** sub-second responses (`~100ms – 250ms` with `rerank=false`; **~1ms** for `/health` and `/lore/arc-index`). |
@@ -60,7 +60,7 @@ Search directly inside series timelines and chapter lore:
 
 ### 3. Multi-Seed Watchlist Recommendations & Profile Import (`/v2/recommend`, `/recommend`, `/utility/import-list`)
 Generate thematic and stylistic recommendations grounded in narrative substance rather than shallow genre overlap:
-- **Multi-Seed Blending:** Combine multiple positive seeds with `negative_seeds` and `exclude_franchise: true` across **171,824 works** to discover genuinely fresh titles.
+- **Multi-Seed Blending:** Combine multiple positive seeds with `negative_seeds` and `exclude_franchise: true` across **221,258 works** to discover genuinely fresh titles.
 - **Granular Discovery (`/advanced_recommend`):** Discover related works at the scene, episode, or arc level.
 - **MAL / AniList Profile Import (`GET /utility/import-list`):** Convert any public MyAnimeList or AniList user list into `positive_seeds`, `negative_seeds`, `watched_ids`, and `plan_to_watch_ids`.
 
@@ -75,7 +75,7 @@ AAR acts as a cross-platform entity resolution bridge across major anime, manga,
 - **aniSearch (`anisearch_id`)** — `18,715` works mapped
 - **AniDB (`anidb_id`)** — `16,087` works mapped
 - **TMDB / TheTVDB / IMDb (`tmdb_id`, `tvdb_id`, `imdb_id`)** — `10,425` / `10,128` / `9,357` works mapped
-- **VNDB (`vndb_id`)** — `1,520+` works mapped
+- **VNDB (`vndb_id`)** — `19,429` works mapped
 
 **Developer & AI Agent Integration Advantages:**
 1. **Direct Input Queries:** Recommendation, resolution, and lore endpoints accept partner ID prefixes out of the box (`mal:9253`, `al:9253`, `vndb:v17`, `tmdb:42509`) with zero manual ID conversion.
@@ -255,12 +255,12 @@ Future<List<dynamic>> getAnimeRecommendations(String apiKey, int malId) async {
 
 | Endpoint | Method | Core Function |
 | :--- | :--- | :--- |
-| **`/v2/search`** *(also `/search`)* | `GET`, `POST` | Hybrid semantic plot & vibe discovery across **171,824** works with 25+ metadata filters. |
+| **`/v2/search`** *(also `/search`)* | `GET`, `POST` | Hybrid semantic plot & vibe discovery across **221,258** works with 25+ metadata filters. |
 | **`/v2/recommend/{work_id}`** *(also `/recommend/{work_id}`)* | `GET` | Single-seed recommendations using any AAR or partner ID (`mal:id`, `al:id`, `vndb:id`). |
 | **`/v2/recommend`** *(also `/recommend`)* | `POST` | Multi-seed recommendations supporting `negative_seeds` and franchise filtering. |
 | **`/v2/ask`** *(also `/ask`)* | `GET`, `POST` | Grounded RAG Q&A over work profiles and character lore with verified citations. |
 | **`/v2/resolve`** *(also `/resolve`)* | `GET`, `POST` | Cross-platform entity resolution across partner IDs or titles into unified AAR entities. |
-| **`/v2/stats`** *(also `/stats`)* | `GET` | Live real-time catalog counts (`171,824` works, formats, and entity graph metrics). |
+| **`/v2/stats`** *(also `/stats`)* | `GET` | Live real-time catalog counts (`221,258` works, formats, and entity graph metrics). |
 | **`/advanced_search`** *(also `/advanced-search`)* | `GET`, `POST` | Search **834,198** timestamped anime scenes, **113,189** episodes, **10,546** arcs, and **81,721** chapter lore entries. |
 | **`/advanced_recommend`** *(also `/advanced-recommend`)* | `GET`, `POST` | Deep scene-level, episode-level, and arc-level similarity recommendations. |
 | **`/lore_ask`** *(also `/lore-ask`)* | `GET`, `POST` | Grounded narrative timeline Q&A with exact episode and `HH:MM:SS` scene citations. |
