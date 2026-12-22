@@ -45,7 +45,7 @@ AAR functions as a universal cross-platform entity resolution bridge across the 
 - **MangaUpdates (`manga_updates_id`):** 66,646 works mapped
 - **aniSearch (`anisearch_id`):** 18,715 works mapped
 - **AniDB (`anidb_id`):** 16,087 works mapped
-- **TMDB / TheTVDB / IMDb (`tmdb_id`, `tvdb_id`, `imdb_id`):** 10,425 / 10,128 / 9,357 works
+- **TMDB / TheTVDB / IMDb (`tmdb_id`, `tvdb_id`, `imdb_id`):** 10,425 / 10,363 / 9,357 works
 - **VNDB (`vndb_id`):** 19,429+ works mapped
 
 **Developer & AI Agent Integration Advantages:**
