@@ -59,6 +59,8 @@ let client = AARClient::new("aar_live_...")?;
 let res = client.search("time travel psychological thriller", 5).await?;
 ```
 
+**Open-Weight Model Guides (via `aarecords.models`):** [All Models](./models/README.md) · [AAR-AnimeEmbed](./models/AAR-AnimeEmbed.md) (`0.6b`/`4b`, `fp16`/`fp8`) · [AAR-AnimeRerank](./models/AAR-AnimeRerank.md) (`0.6b`/`4b`, `fp16`/`fp8`) · [AAR-AnimeReID](./models/AAR-AnimeReID.md) (`torch`/`onnx`, `fp16`/`fp8`)
+
 ---
 
 ## 🌟 Overview & System Architecture
