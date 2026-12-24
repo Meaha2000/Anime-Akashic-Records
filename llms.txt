@@ -1,3 +1,8 @@
+## Official SDKs (v0.1.0)
+- Python (PyPI): `pip install aarecords` (optional `[async]`, `[local]`, `[local-reid]`, `[local-onnx]`) — https://pypi.org/project/aarecords/
+- JS/TS (npm): `npm install aarecords` (zero-dependency, ESM/CJS/.d.ts) — https://www.npmjs.com/package/aarecords
+- Rust (crates.io): `cargo add aarecords` (async reqwest + typed errors) — https://crates.io/crates/aarecords
+
 # Anime Akashic Records (AAR) — Hybrid Semantic Discovery & Timestamped Lore Retrieval Engine
 
 > Anime Akashic Records is a hybrid semantic discovery and lore retrieval engine indexing 221,258 canonical works (104,908 manga, 35,702 anime, 19,083 manhwa, 8,788 manhua, 19,212 novels & light novels, 3,845 one-shots, 19,429 visual novels, 1,340 OEL, 8,951 other) alongside 834,198 second-exact anime scenes across 113,189 episodes and 10,546 structured story arcs, plus 81,721 manga/manhwa/manhua chapter lore entries, allowing users to find exact works, episodes, and timestamps from natural plot or scene descriptions without a screenshot. It also serves as a developer API and multi-seed recommendation engine supporting up to 100 positive and 100 negative watchlist seeds with native cross-ID resolution across MAL, AniList, TMDB, and VNDB.

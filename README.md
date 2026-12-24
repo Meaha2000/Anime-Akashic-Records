@@ -11,11 +11,53 @@
   [![API Gateway](https://img.shields.io/badge/API%20Gateway-api.aarecords.tech-2E5A88?style=flat-square)](https://api.aarecords.tech/docs)
   [![OpenAPI Spec](https://img.shields.io/badge/OpenAPI%203.1-v1.3.0-387b97?style=flat-square)](https://api.aarecords.tech/docs)
   [![MCP Server](https://img.shields.io/badge/MCP%20Server-mcp.aarecords.tech%2Fsse-6B4C9A?style=flat-square)](https://mcp.aarecords.tech/sse)
-  [![Indexed Works](https://img.shields.io/badge/Indexed%20Works-171%2C824-2E5A88?style=flat-square)](https://aarecords.tech)
+  [![Indexed Works](https://img.shields.io/badge/Indexed%20Works-221%2C258-2E5A88?style=flat-square)](https://aarecords.tech)
   [![Timestamped Scenes](https://img.shields.io/badge/Timestamped%20Scenes-834K%2B-D97706?style=flat-square)](https://api.aarecords.tech/docs)
   [![Agent Context](https://img.shields.io/badge/LLM%20Context-llms.txt-4F46E5?style=flat-square)](https://aarecords.tech/llms.txt)
+  [![PyPI](https://img.shields.io/badge/PyPI-aarecords%20v0.1.0-3775A9?style=flat-square)](https://pypi.org/project/aarecords/)
+  [![npm](https://img.shields.io/badge/npm-aarecords%20v0.1.0-CB3837?style=flat-square)](https://www.npmjs.com/package/aarecords)
+  [![crates.io](https://img.shields.io/badge/crates.io-aarecords%20v0.1.0-DEA584?style=flat-square)](https://crates.io/crates/aarecords)
 
 </div>
+
+---
+
+## 📦 Official SDKs (`aarecords` v0.1.0)
+
+Lightweight, typed clients published directly on **PyPI**, **npm**, and **crates.io** — full API control in 3 lines of code with typed errors (`X-AAR-Error-Code`, `Retry-After`, `X-RateLimit-*`).
+
+| Language | Package | Install | Extras / Notes |
+| :--- | :--- | :--- | :--- |
+| **Python** | [`aarecords`](https://pypi.org/project/aarecords/) | `pip install aarecords` | Zero-dep sync client; optional `[async]`, `[local]`, `[local-reid]`, `[local-onnx]` |
+| **JavaScript / TypeScript** | [`aarecords`](https://www.npmjs.com/package/aarecords) | `npm install aarecords` | Zero-dep native `fetch` (Node 18+, Bun, Deno, Workers, browser); ESM + CJS + `.d.ts` |
+| **Rust** | [`aarecords`](https://crates.io/crates/aarecords) | `cargo add aarecords` | Async `reqwest` + `rustls-tls` + typed `AARError` |
+
+```python
+# Python (3 lines)
+from aarecords import AARClient
+client = AARClient(api_key="aar_live_...")
+res = client.search("time travel psychological thriller", limit=5)
+
+# Optional: run AAR open-weight Hugging Face models locally (pip install "aarecords[local]")
+from aarecords.models import AnimeEmbed, AnimeRerank, AnimeReID
+vec = AnimeEmbed(size="0.6b", precision="fp16").encode("mecha pilot dies after battle", dim=512)
+ranked = AnimeRerank(size="4b", precision="fp8").rerank("lazy magic teacher", ["doc A", "doc B"])
+char_vec = AnimeReID(precision="fp16", backend="onnx").encode("character.png")
+```
+
+```js
+// JavaScript / TypeScript
+import { AARClient } from "aarecords";
+const client = new AARClient({ apiKey: "aar_live_..." });
+const res = await client.search("time travel psychological thriller", { limit: 5 });
+```
+
+```rust
+// Rust
+use aarecords::AARClient;
+let client = AARClient::new("aar_live_...")?;
+let res = client.search("time travel psychological thriller", 5).await?;
+```
 
 ---
 
