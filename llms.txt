@@ -523,7 +523,7 @@ Connect AI coding assistants and autonomous agents (Claude Desktop, Cursor, Anti
 ```
 
 ### Exposed MCP Tools:
-- **`aar_search`**: High-precision discovery across 144,000+ works by natural language plot memories, tropes, and premise descriptions.
+- **`aar_search`**: High-precision discovery across 221,258+ works by natural language plot memories, tropes, and premise descriptions.
   - `query` (`string`, required): Description or forgotten scene memory.
   - `limit` (`integer`, optional, default: 10): Maximum results to return (1-50).
   - `media_types` (`array[string]`, optional): Filter media types (e.g. `["anime"]`).

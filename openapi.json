@@ -3503,7 +3503,7 @@
     "/suggest": {
       "post": {
         "summary": "Create Contribution",
-        "description": "Submit a new user contribution or suggestion (\"اقتراحات أو إضافات\"):\n- ADD_WORK: Report a missing anime, manga, visual novel, or light novel\n- ADD_ALIAS: Suggest a missing alternate title, English name, or Arabic alias\n- EDIT_METADATA: Suggest corrections for tags, year, studios, or synopsis\n- FEATURE_OR_VIBE: Suggest new vibe tags or system features\n\nFeatures automatic deduplication against existing 144k catalog and hash-based upvoting.",
+        "description": "Submit a new user contribution or suggestion (\"اقتراحات أو إضافات\"):\n- ADD_WORK: Report a missing anime, manga, visual novel, or light novel\n- ADD_ALIAS: Suggest a missing alternate title, English name, or Arabic alias\n- EDIT_METADATA: Suggest corrections for tags, year, studios, or synopsis\n- FEATURE_OR_VIBE: Suggest new vibe tags or system features\n\nFeatures automatic deduplication against existing 221k catalog and hash-based upvoting.",
         "operationId": "create_contribution_suggest_post",
         "parameters": [
           {
@@ -3560,7 +3560,7 @@
     "/contributions": {
       "post": {
         "summary": "Create Contribution",
-        "description": "Submit a new user contribution or suggestion (\"اقتراحات أو إضافات\"):\n- ADD_WORK: Report a missing anime, manga, visual novel, or light novel\n- ADD_ALIAS: Suggest a missing alternate title, English name, or Arabic alias\n- EDIT_METADATA: Suggest corrections for tags, year, studios, or synopsis\n- FEATURE_OR_VIBE: Suggest new vibe tags or system features\n\nFeatures automatic deduplication against existing 144k catalog and hash-based upvoting.",
+        "description": "Submit a new user contribution or suggestion (\"اقتراحات أو إضافات\"):\n- ADD_WORK: Report a missing anime, manga, visual novel, or light novel\n- ADD_ALIAS: Suggest a missing alternate title, English name, or Arabic alias\n- EDIT_METADATA: Suggest corrections for tags, year, studios, or synopsis\n- FEATURE_OR_VIBE: Suggest new vibe tags or system features\n\nFeatures automatic deduplication against existing 221k catalog and hash-based upvoting.",
         "operationId": "create_contribution_contributions_post",
         "parameters": [
           {
