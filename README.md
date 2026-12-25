@@ -38,7 +38,7 @@ from aarecords import AARClient
 client = AARClient(api_key="aar_live_...")
 res = client.search("time travel psychological thriller", limit=5)
 
-# Optional: run AAR open-weight Hugging Face models locally (pip install "aarecords[local]")
+# Optional: run AAR open-weight Hugging Face models locally (pip install "aarecords[local,local-onnx]")
 from aarecords.models import AnimeEmbed, AnimeRerank, AnimeReID
 vec = AnimeEmbed(size="0.6b", precision="fp16").encode("mecha pilot dies after battle", dim=512)
 ranked = AnimeRerank(size="4b", precision="fp8").rerank("lazy magic teacher", ["doc A", "doc B"])
